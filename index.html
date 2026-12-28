@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <meta charset="UTF-8">
+        <title>GB Partial Proof</title>
+        <link rel="stylesheet" href="../main.css">
+        <style id="lang-css">
+            [lang="JA"]{
+                display: none;
+            }
+            [lang="EN"]{
+                display: revert;
+            }
+        </style>
+        <style id="UpInfo-css">
+            .UpInfo{
+                display: none;
+            }
+        </style>
+    </body>
+    <head>
+        <button onclick="l('JA')">JA</button> <button onclick="l('EN')">EN</button>
+
+        <hr>
+
+        <h1>
+            <span lang="JA">マップ</span>
+            <span lang="EN">MAP</span>
+        </h1>
+        <ul>
+            <li>
+                <span lang="EN">
+                    <a href="main_en.pdf">main_en.pdf</a> - Main paper(English).
+                </span>
+                <span lang="JA">
+                    <a href="main_en.pdf">main_en.pdf</a> - メインの論文(英語)。
+                </span>
+            </li>
+            <li>
+                <span lang="en">
+                    <a href="main_ja.pdf">main_ja.pdf</a> - Main paper(Japanese).
+                </span>
+                <span lang="JA">
+                    <a href="main_ja.pdf">main_ja.pdf</a> - メインの論文(日本語)。
+                </span>
+            </li>
+            <li>
+                <a href="main.lean">main.lean</a> - <span lang="EN">Proof Using </span>
+                L<span class="LEAN-E">E</span><span class="LEAN-A">A</span>N
+                <span lang="JA">による証明</span>
+            </li>
+            <li>
+                <a href="chatgpt.zip">chatgpt.zip</a> - chatgptとの会話記録。これを参考に論文を書いた。
+            </li>
+            <li>
+                <a href="other.zip">other.zip</a> - その他書類は全てここに圧縮しています。（zipファイルの中身は<a href="./aboutzip/">こちら</a>を参照してください）
+            </li>
+        </ul>
+
+        <h1>
+            <span lang="JA">更新情報　</span>
+            <span lang="EN">Update information </span>
+            <span lang="JA" onclick="oc('open')">[展開]</span>
+            <span lang="EN" onclick="oc('open')">[Development]</span>
+        </h1>
+        <div class="UpInfo">
+            <span lang="JA">※日付表示は全て
+                <a href="https://ja.wikipedia.org/wiki/ISO_8601">ISO 8601</a>
+            に従う。</span>
+            <span lang="EN">*All date formats comply with 
+                <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>
+            .</span>
+            <ul>
+                <li>
+                    2026-12-xx:
+                    <span lang="JA">公開。</span>
+                    <span lang="EN">Published.</span>
+                </li>
+            </ul>
+
+            <b lang="JA" onclick="oc('close')">[折り畳む]</b>
+            <b lang="EN" onclick="oc('close')">[Fold]</b>
+        </div>
+
+
+        <!--------------------------------->
+
+        <script>
+        function l(lang) {
+            if(lang=="JA"){
+                document.getElementById("lang-css").innerHTML =`
+                [lang="JA"]{
+                    display: revert;
+                }
+                [lang="EN"]{
+                    display: none;
+                }
+                `
+            }
+            
+            if(lang=="EN"){
+                document.getElementById("lang-css").innerHTML =`
+                [lang="EN"]{
+                    display: revert;
+                }
+                [lang="JA"]{
+                    display: none;
+                }
+                `
+            }
+        }
+        function oc(x) {
+            if(x == "open"){
+                document.getElementById("UpInfo-css").innerHTML =`
+                .UpInfo{
+                    display: revert;
+                }
+                `
+            }
+            if(x == "close"){
+                document.getElementById("UpInfo-css").innerHTML =`
+                .UpInfo{
+                display: none;
+                }
+                `
+            }
+        }
+        </script>
+    </head>
+</html>
