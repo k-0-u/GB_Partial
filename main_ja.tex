@@ -1,0 +1,177 @@
+\documentclass[platex,dvipdfmx]{jsarticle}
+\usepackage{bxpapersize}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\headfont}{\minfamily}
+
+%---------------------------------------
+
+\title{ゴールドバッハ予想}
+\author{github@k-0-u \thanks{mail:\href{mailto:k_0_u@icloud.com}{\underline{\mathtt{k\_0\_u@icloud.com}}}}}
+\date{2026.12.xx}
+
+\begin{document}
+
+\maketitle
+
+\section*{$\S0.$ 基本}
+    チェンの定理より、全ての偶数は、$\mathbb{P}$を素数の集合とするとき、
+    \[ 2N=p+qr\quad(N\in\mathbb{N};p,q\in\mathbb{P};r\in\mathbb{P}\cup\{1\}) \]
+    と、表せる。
+
+    そして、次のように変形すれば、素数$+$素数の形にできる。
+    \begin{align*}
+        2N&=p+qr \\
+        &=(p+t)+(qr-t) \\
+        &=\hat{p}+\hat{q}\qquad(t\in\mathbb{N};\,\hat{p},\hat{q}\in\mathbb{P};\,\hat{p}=p+t,\hat{q}=qr-t)
+    \end{align*}
+    この$t$が必ず存在するかについて考える。
+\section*{$\S1.$ 2つの方法}
+    \subsection*{$\S1.1.$ $t$}
+        まず、素数は、$2$以上なので、$t$について、次のような式が立つ。
+        \[ 2-p\leq t \leq 2N-p \]
+    \subsection*{$\S1.2.$ $\mod{l}$}
+        また、$\hat{p},\hat{q}$は素数なので、$\hat{p},\hat{q}$以外のどんな素数で割っても余りは$0$では無いはずである。$\{l_i\}$を次のような数列にする：
+        \begin{align*}
+            &\exists\{\alpha,\beta\}\subsetneq\mathbb{N} : \alpha<\beta \implies l_\alpha < l_\beta \\
+            &\forall i:l_i \in \mathbb{P}\setminus\{ \hat{p} , \hat{q} \} \\
+            &\max_i(l_i) \leq \sqrt{2N}
+        \end{align*}
+        これを元に式にすると次のようになる。
+        \[ \forall i: \hat{p}\not\equiv 0 \quad \hat{q}\not\equiv 0 \quad \pmod{l_i} \]
+        \[ \forall i: p+t\not\equiv 0 \quad qr-t\not\equiv 0 \quad \pmod{l_i} \]
+        \begin{equation}
+            \forall i: t\not\equiv -p,qr \quad \pmod{l_i}
+            \tag{$*$}
+        \end{equation}
+
+        さらに、中国剰余定理（別名CRT）を使えば、複数の、$(*)$のような条件を一つの、
+        \[ t\equiv A_1,A_2,...,A_a\quad \pmod{M} \]
+        のような条件にまとめれる。\\
+
+        実際に$M$と$a$を計算する。
+
+        $M$はシンプルに掛け合わせればいいのでこうなる：
+
+        \[ M=\prod_{k=1}^{\pi(\sqrt{2N})} l_k \]
+
+        $a$に関しては、まず、各$\mod l_k$に対し、$(*)$で2個禁止されるので基本は$\prod_{k=1}^{\pi(\sqrt{2N})} (l_k-2)$で済むが、もしも
+        \[ -p \equiv qr \qquad \pmod{l_k} \]
+        だとしたら禁止される数が一つに減る。
+
+        よって、$f(l)$を次のように定義したとき
+        \[ f(l)=
+        \begin{cases}
+        1\quad(2N \equiv 0 \pmod l) \\
+
+        2\quad(2N \not\equiv 0 \pmod l)
+        \end{cases}
+        \]
+        $a$は
+        \[ a=\prod_{k=1}^{\pi(\sqrt{2N})} (l_k-f(l_k)) \]
+        となる。
+    \subsection*{$\S1.3.$ $A_a G$}
+        $g_i$を次のように定義する。
+        \[ g_i=
+        \begin{cases}
+        A_{i+1}-A_i\quad(i\neq a) \\
+        
+        A_1+M-A_i\quad(i=a)      
+        \end{cases}
+        \]
+        そして、$G$を次のように定義する。
+        \[ G=\max_i (g_i) \]
+        $G\leq2N-2$ということは、$\S1.1.$で示した$t$の条件式を必ず満たすように、$\{A_i\}$が並ぶ。
+    \subsection*{$\S1.4. $ $n \phi \Psi$}
+        しかし、$G > 2N-2$なパターンもまだまだある。
+        なので、新しい数を定義する。
+        \[ \forall i: \Psi_i > \sqrt{2N} , \Psi_i \in \mathbb{P} \]
+        \[ \exists i: \phi = \Psi_i \]
+        \[ n \in \mathbb{Z} \]
+        \[ n\phi \not\equiv 0,2N \quad\pmod {l_k} \]
+        \[ t = n\phi -p+M \]
+
+        $\phi$で割る。（$\times \phi^{-1}$）
+        \[ n \not\equiv 0,2N\phi^{-1} \quad\pmod {l_k} \]
+
+        とは言っても、この式はまだ文字が多いので、CRTでまとめる。
+        $l_k$はそれぞれ互いに素なので、
+        \[ n\not\equiv 0\quad\pmod M \]
+        \[ \iff \gcd(n,M)=1 \]
+
+        \[ n\not\equiv 2N\phi^{-1} \quad\pmod {l_k} \]
+        \[ \iff n\not\equiv 2N\phi^{-1} \quad\pmod M \]
+
+        $t$がプラスなパターンは$\mod M$で見ると、
+        \[ t \leq qr-N \]
+        $t = n\phi -p+M$より、
+        \[ n\phi -p+M \leq qr-N \]
+        \[ n\phi \leq qr+p-M-N \]
+        \[ n\phi \leq N-M \]
+        。
+        $t$がマイナスなパターンは$\mod M$で見ると、
+        \[ [2-p+M,M] \]
+        の範囲にある。
+        これを参考に$n\phi$の範囲を考えると、
+        \[ 1+N-qr\leq n\phi \leq 0 \]
+        。
+
+        まとめて、
+        \[ \gcd(n,M)=1 \]
+        \[ n \not\equiv 2N\phi^{-1} \pmod M \]
+        \[ 2 \leq n\phi \leq N-M \quad \mathbf{OR} \quad 1+N-qr\leq n\phi \leq 0 \]
+        。
+
+        $n$の可能性をそれぞれ考える。
+        考えると、$n$は$1$もしくは$\Psi$の要素の掛け算によってできる素数、合成数。
+        数学的に書くと、
+        \[ \exists i_1,i_2,j_h : n=1,\Psi_{i_1},\prod_{k=1}^{i_2}\Psi_{j_k} \]
+        。
+        故に、
+        \[ 2 \leq n\phi \leq N-M\quad \mathbf{OR} \quad 1+N-qr\leq n\phi \leq 0 \]
+        は
+        \[ 2 \leq n\phi \leq N-M\quad \]
+        に単純化される。
+
+        $n=1$。背理法で示す。
+
+        仮に$n\neq1$とする。
+        まず、
+        \[ n,\phi \geq \Psi_1 \]
+        \[ n\phi \geq \Psi_1 \geq \max_k(l_k) \geq \sqrt{2N} \]
+        故に、
+        \[ n\phi \geq (\Psi_1)^2 \geq 2N \geq p \]
+
+        \[ n\phi \leq N-M \]
+        を思い出すと、
+        \[ N-M \geq n\phi \geq 2N \]
+        となり、これは矛盾。
+
+        故に、$n=1$。
+
+        $n=1$を前述の条件に代入すると、
+        \[ \gcd(n,M)=1 \]
+        \[ \iff \gcd(1,M)=1 \]
+        これは確定するので、消していい。
+        \[ n \not\equiv 2N\phi^{-1} \pmod M \]
+        \[ \iff \phi \not\equiv 2N \pmod M \]
+
+        \[ 2 \leq n\phi \]
+        \[ \iff 2 \leq \phi \leq N-M \]
+
+
+\section*{$\S2.$ 問題点}
+    ただし、これでも、解けない$N$がある。小さい例では、$N=13,17$などだ。
+
+    これらには素数が多いような気がする。また、自明に$N\in\mathbb{P}$の場合は成り立つ。
+    
+    ここで、
+    \[ E = \{ N\in\mathbb{N} | G > 2N-2  ,  \forall \phi : \max_k(l_k) < \phi < N-M \implies \exists l_j : \phi \equiv 2N \pmod{l_j} , N\not\in\mathbb{P}\}\]
+    とする。\\
+
+    \[ |E|<\infty \]
+    と予想する。
+\end{document}
