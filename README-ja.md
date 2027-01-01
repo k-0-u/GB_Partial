@@ -1,4 +1,4 @@
-*最終更新:2027-01-01(UTC)
+*最終更新:2027-01-01(UTC)*
 # Other Language Versions / 他言語版
 - [English](README.md)
 
