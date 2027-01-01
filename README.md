@@ -22,6 +22,6 @@ In particular, we are seeking assistance with the following:
 We would greatly appreciate your help.
 
 # Other Matters
-I've written more details in [index.html](index.html). Please refer to that as well.
+I've written more details in [index.html](https://k-0-u.github.io/GB_Partial). Please refer to that as well.
 
 If you still have questions, please let us know via Issues or [email](mailto:k_0_u@icloud.com). (We'd appreciate it if you could write in Japanese.)
