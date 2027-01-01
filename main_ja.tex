@@ -20,7 +20,7 @@
 \section*{$\S0.$ 基本}
     チェンの定理より、全ての偶数は、$\mathbb{P}$を素数の集合とするとき、
     \[ 2N=p+qr\quad(N\in\mathbb{N};p,q\in\mathbb{P};r\in\mathbb{P}\cup\{1\}) \]
-    と、表せる。
+    と、表せられる。
 
     そして、次のように変形すれば、素数$+$素数の形にできる。
     \begin{align*}
@@ -40,7 +40,7 @@
             &\forall i:l_i \in \mathbb{P}\setminus\{ \hat{p} , \hat{q} \} \\
             &\max_i(l_i) \leq \sqrt{2N}
         \end{align*}
-        これを元に式にすると次のようになる。
+        これを元に式を立てると次のようになる。
         \[ \forall i: \hat{p}\not\equiv 0 \quad \hat{q}\not\equiv 0 \quad \pmod{l_i} \]
         \[ \forall i: p+t\not\equiv 0 \quad qr-t\not\equiv 0 \quad \pmod{l_i} \]
         \begin{equation}
@@ -50,7 +50,7 @@
 
         さらに、中国剰余定理（別名CRT）を使えば、複数の、$(*)$のような条件を一つの、
         \[ t\equiv A_1,A_2,...,A_a\quad \pmod{M} \]
-        のような条件にまとめれる。\\
+        のような条件にまとめられる。\\
 
         実際に$M$と$a$を計算する。
 
@@ -84,7 +84,7 @@
         \]
         そして、$G$を次のように定義する。
         \[ G=\max_i (g_i) \]
-        $G\leq2N-2$ということは、$\S1.1.$で示した$t$の条件式を必ず満たすように、$\{A_i\}$が並ぶ。
+        もしも$G\leq2N-2$ならば、$\S1.1.$で示した$t$の条件式を必ず満たすように、$\{A_i\}$が並ぶ。
     \subsection*{$\S1.4. $ $n \phi \Psi$}
         しかし、$G > 2N-2$なパターンもまだまだある。
         なので、新しい数を定義する。
@@ -105,7 +105,7 @@
         \[ n\not\equiv 2N\phi^{-1} \quad\pmod {l_k} \]
         \[ \iff n\not\equiv 2N\phi^{-1} \quad\pmod M \]
 
-        $t$がプラスなパターンは$\mod M$で見ると、
+        $t>0$なパターンは$\mod M$で見ると、
         \[ t \leq qr-N \]
         $t = n\phi -p+M$より、
         \[ n\phi -p+M \leq qr-N \]
@@ -138,7 +138,7 @@
 
         $n=1$。背理法で示す。
 
-        仮に$n\neq1$とする。
+        $n\neq1$と仮定する。
         まず、
         \[ n,\phi \geq \Psi_1 \]
         \[ n\phi \geq \Psi_1 \geq \max_k(l_k) \geq \sqrt{2N} \]

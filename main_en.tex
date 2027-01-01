@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{bxpapersize}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+%---------------------------------------
+
+\title{Goldbach's conjecture}
+\author{github@k-0-u \thanks{mail:\href{mailto:k_0_u@icloud.com}{\underline{\mathtt{k\_0\_u@icloud.com}}}}}
+\date{2027.01.01(UTC)}
+
+\begin{document}
+
+\maketitle
+
+*Please note that since this paper is mostly machine-translated, the wording may not follow standard mathematical conventions. We appreciate your understanding in this regard.
+\section*{$\S0.$ Basics}
+    By Chen’s Theorem, for all even number, let $\mathbb{P}$ be the set of prime numbers.
+    \[ 2N=p+qr\quad(N\in\mathbb{N};p,q\in\mathbb{P};r\in\mathbb{P}\cup\{1\}) \]
+    can expressed.
+
+    Furthermore, if we rearrange the expression as follows, we can put it in the form of a prime number $+$ a prime number.
+    \begin{align*}
+        2N&=p+qr \\
+        &=(p+t)+(qr-t) \\
+        &=\hat{p}+\hat{q}\qquad(t\in\mathbb{N};\,\hat{p},\hat{q}\in\mathbb{P};\,\hat{p}=p+t,\hat{q}=qr-t)
+    \end{align*}
+    Let's consider whether this $t$ necessarily exists.
+\section*{$\S1.$ Two Methods}
+    \subsection*{$\S1.1.$ $t$}
+        First, since prime numbers are greater than or equal to $2$, the following equation holds for $t$.
+        \[ 2-p\leq t \leq 2N-p \]
+        \subsection*{$\S2.$ $\mod{l}$}
+        Furthermore, since $\hat{p}$ and $\hat{q}$ are prime numbers, the remainder should not be $0$ when divided by any prime number other than $\hat{p}$ and $\hat{q}$. Let $\{l_i\}$ be the following sequence:
+        \begin{align*}
+            &\exists\{\alpha,\beta\}\subsetneq\mathbb{N} : \alpha<\beta \implies l_\alpha < l_\beta \\
+            &\forall i:l_i \in \mathbb{P}\setminus\{ \hat{p} , \hat{q} \} \\
+            &\max_i(l_i) \leq \sqrt{2N}
+        \end{align*}
+        Based on this, the equation can be written as follows.
+        \[ \forall i: \hat{p}\not\equiv 0 \quad \hat{q}\not\equiv 0 \quad \pmod{l_i} \]
+        \[ \forall i: p+t\not\equiv 0 \quad qr-t\not\equiv 0 \quad \pmod{l_i} \]
+        \begin{equation}
+            \forall i: t\not\equiv -p,qr \quad \pmod{l_i}
+            \tag{$*$}
+        \end{equation}
+
+        Furthermore, by using the Chinese Remainder Theorem (also known as CRT), multiple conditions such as $(*)$ can be combined into a single, can be summarized as conditions such as
+        \[ t\equiv A_1,A_2,...,A_a\quad \pmod{M} \]
+        .\\
+
+        Let's actually calculate $M$ and $a$.
+
+        Since $M$ can simply be multiplied together, we get:
+
+        \[ M=\prod_{k=1}^{\pi(\sqrt{2N})} l_k \]
+
+        Regarding $a$, first, for each $\mod l_k$, since two are prohibited by $(*)$, the basic calculation is $\prod_{k=1}^{\pi(\sqrt{2N})} (l_k-2)$. However, if
+        \[ -p \equiv qr \qquad \pmod{l_k} \]
+        , the number of prohibited items will be reduced to one.
+
+        Therefore, when $f(l)$ is defined as follows
+        \[ f(l)=
+        \begin{cases}
+        1\quad(2N \equiv 0 \pmod l) \\
+
+        2\quad(2N \not\equiv 0 \pmod l)
+        \end{cases}
+        \]
+        $a$ is 
+        \[ a=\prod_{k=1}^{\pi(\sqrt{2N})} (l_k-f(l_k)) \]
+        .
+    \subsection*{$\S1.3.$ $A_a G$}
+        Define $g_i$ as follows.
+        \[ g_i=
+        \begin{cases}
+        A_{i+1}-A_i\quad(i\neq a) \\
+        
+        A_1+M-A_i\quad(i=a)      
+        \end{cases}
+        \]
+        We then define $G$ as follows.
+        \[ G=\max_i (g_i) \]
+        If $G \leq 2N - 2$, then the sequence $\{A_i\}$ is arranged such that it always satisfies the condition for $t$ shown in $\S1.1.$.
+    \subsection*{$\S1.4. $ $n \phi \Psi$}
+        However, there are still many cases where $G > 2N-2$.
+        Therefore, we define a new number.
+        \[ \forall i: \Psi_i > \sqrt{2N} , \Psi_i \in \mathbb{P} \]
+        \[ \exists i: \phi = \Psi_i \]
+        \[ n \in \mathbb{Z} \]
+        \[ n\phi \not\equiv 0,2N \quad\pmod {l_k} \]
+        \[ t = n\phi -p+M \]
+
+        Divide by $\phi$.($\times \phi^{-1}$)
+        \[ n \not\equiv 0,2N\phi^{-1} \quad\pmod {l_k} \]
+
+        That said, since this equation still contains many variables, I’ll summarize it using CRT.
+        Since the $l_k$ are all relatively prime to one another,
+        \[ n\not\equiv 0\quad\pmod M \]
+        \[ \iff \gcd(n,M)=1 \]
+
+        \[ n\not\equiv 2N\phi^{-1} \quad\pmod {l_k} \]
+        \[ \iff n\not\equiv 2N\phi^{-1} \quad\pmod M \]
+
+        For the case where $t > 0$, when considered $\mod M$,
+        \[ t \leq qr-N \]
+        Since $t = n\phi - p + M$,
+        \[ n\phi -p+M \leq qr-N \]
+        \[ n\phi \leq qr+p-M-N \]
+        \[ n\phi \leq N-M \]
+        .
+        For the case where $t$ is negative, when viewed $\mod M$,
+        \[ [2-p+M,M] \]
+        lies within the range.
+        Using this as a reference, if we consider the range of $n\phi$,
+        \[ 1+N-qr\leq n\phi \leq 0 \]
+        .
+
+        To sum up,
+        \[ \gcd(n,M)=1 \]
+        \[ n \not\equiv 2N\phi^{-1} \pmod M \]
+        \[ 2 \leq n\phi \leq N-M \quad \mathbf{OR} \quad 1+N-qr\leq n\phi \leq 0 \]
+        .
+
+        Let’s consider each possible value of $n$.
+        Upon reflection, $n$ is either a prime number or a composite number formed by the product of $1$ and elements of $\Psi$.
+        Mathematically, this can be written as:
+        \[ \exists i_1,i_2,j_h : n=1,\Psi_{i_1},\prod_{k=1}^{i_2}\Psi_{j_k} \]
+        .
+        Therefore,
+        \[ 2 \leq n\phi \leq N-M\quad \mathbf{OR} \quad 1+N-qr\leq n\phi \leq 0 \]
+        can be simplified to
+        \[ 2 \leq n\phi \leq N-M\quad \]
+        .
+
+        $n=1$. We will prove this by contradiction.
+
+        Assume that $n \neq 1$.
+        First,
+        \[ n,\phi \geq \Psi_1 \]
+        \[ n\phi \geq \Psi_1 \geq \max_k(l_k) \geq \sqrt{2N} \]
+        Therefore,
+        \[ n\phi \geq (\Psi_1)^2 \geq 2N \geq p \]
+
+        \[ n\phi \leq N-M \]
+        When I think back on that,
+        \[ N-M \geq n\phi \geq 2N \]
+        This leads to a contradiction.
+
+        Therefore, $n = 1$.
+
+        Substituting $n=1$ into the conditions mentioned above,
+        \[ \gcd(n,M)=1 \]
+        \[ \iff \gcd(1,M)=1 \]
+        Since this is final, you can delete it.
+        \[ n \not\equiv 2N\phi^{-1} \pmod M \]
+        \[ \iff \phi \not\equiv 2N \pmod M \]
+
+        \[ 2 \leq n\phi \]
+        \[ \iff 2 \leq \phi \leq N-M \]
+
+
+\section*{$\S2.$ Issues}
+    However, even so, there are some values of $N$ that cannot be solved. Small examples include $N = 13$ and $N = 17$.
+
+    I have a feeling there are many prime numbers among these. Furthermore, it holds trivially when $N\in\mathbb{P}$.
+    
+    Now, Let
+    \[ E = \{ N\in\mathbb{N} | G > 2N-2  ,  \forall \phi : \max_k(l_k) < \phi < N-M \implies \exists l_j : \phi \equiv 2N \pmod{l_j} , N\not\in\mathbb{P}\}\]
+    .\\
+
+    I predict that
+    \[ |E|<\infty \]
+    .
+\end{document}
