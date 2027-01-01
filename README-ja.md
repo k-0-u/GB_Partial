@@ -20,6 +20,6 @@
 是非協力してほしい。
 
 # その他のこと
-[index.html](index.html)に詳しいことを書いた。そちらも参照してほしい。
+[index.html](https://k-0-u.github.io/GB_Partial)に詳しいことを書いた。そちらも参照してほしい。
 
 それでもわからないことがあったらIssuesや[メール](mailto:k_0_u@icloud.com)にて伝えること。（なお、日本語だと嬉しい）
